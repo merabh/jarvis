@@ -1,0 +1,18 @@
+1. Voice Architecture Changes:
+We are introducing a `VoiceInterruptManager` to handle barge-in capabilities. The voice pipeline will also support "Continuous Conversation Mode," meaning Jarvis will automatically start listening for a follow-up command immediately after finishing a sentence, without needing the wake word again.
+
+2. Latency Optimization:
+We will reduce latency by utilizing the continuous conversation mode, eliminating the delay of wake-word detection for follow-ups. We will also optimize the TTS manager to use better voice locales (like `en-IN`) and handle punctuation to sound more natural.
+
+3. Interruption Handling:
+When Jarvis is speaking, the user can interrupt by saying a specific wake word or by tapping the UI. The `VoiceInterruptManager` will immediately cancel the TTS engine output and switch the state back to `LISTENING`.
+
+4. Files to Create/Modify:
+- `VoiceInterruptManager.kt`: New class to manage barge-in logic.
+- `TTSManager.kt`: Update to handle Indian English voices, speed, and pitch dynamically.
+- `VoiceManager.kt` / `VoiceViewModel.kt`: Implement continuous conversation logic and error handling.
+- `HomeScreen.kt`: Update the settings dialog to include the continuous conversation toggle.
+
+5. Android Limitations:
+- Real "barge-in" (where the mic listens while the speaker is outputting) can cause the mic to hear the TTS output (echo). Android's `AcousticEchoCanceler` can help, but hardware support varies. We will implement a logical barge-in and rely on UI/wake-word interrupts.
+- Streaming Gemini JSON responses is complex because partial JSON strings cannot be easily parsed for structured actions. We will focus on optimizing the full-response latency instead.

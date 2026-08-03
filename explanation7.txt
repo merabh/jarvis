@@ -1,0 +1,20 @@
+1. Offline Architecture:
+We are introducing a `LocalCommandEngine` that sits between the speech-to-text output and the Gemini API. It acts as a fast, local interceptor. A `NetworkMonitor` will track internet connectivity to know when to force offline mode, while an explicit toggle can also restrict Jarvis to local commands.
+
+2. Command Routing Logic:
+When a query is received, it is first evaluated by the `LocalCommandEngine`. If the query matches a known local pattern (using regular expressions), it immediately generates the corresponding action (e.g., OPEN_CAMERA) and response text. If no local match is found and the device is online, it routes to Gemini. If offline, it informs the user that cloud processing is unavailable.
+
+3. Database Design:
+We will add `CommandEntity` to the Room database. It stores `commandPattern` (Regex string), `actionType`, `parameters`, `language`, and an `enabled` flag. This allows users to theoretically add custom offline voice commands. Default commands will be pre-seeded into the database upon initialization.
+
+4. Hinglish Matching Approach:
+We use flexible regex patterns to match intents across English and Hinglish. For example, `.*(light|flashlight|torch).*(on|jala|chalu).*` successfully captures "Turn on the flashlight", "torch jala do", and "light chalu karo".
+
+5. Files to Create/Modify:
+- `CommandEntity.kt`, `CommandDao.kt`, `CommandRepository.kt`: Local commands DB schema.
+- `MemoryDatabase.kt`: Include `CommandEntity`.
+- `LocalCommandEngine.kt`: Regex matcher and command routing engine.
+- `NetworkMonitor.kt`: Utility to track internet status.
+- `VoiceViewModel.kt`: Integrate network monitoring and the `LocalCommandEngine`.
+- `HomeScreen.kt`: Add an Online/Offline status indicator.
+- `VoiceSettingsScreen.kt`: Add toggles for Offline mode.

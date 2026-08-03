@@ -1,0 +1,20 @@
+    val interruptManager = VoiceInterruptManager(context, this)
+
+    fun startListening() {
+        interruptManager.stopListeningForInterrupt()
+        wakeWordManager.stopListening()
+        ttsManager.stop()
+        sttManager.startListening()
+    }
+
+    fun speak(text: String) {
+        ttsManager.speak(text)
+        interruptManager.startListeningForInterrupt()
+    }
+    
+    fun destroy() {
+        sttManager.destroy()
+        ttsManager.shutdown()
+        wakeWordManager.stopListening()
+        interruptManager.stopListeningForInterrupt()
+    }

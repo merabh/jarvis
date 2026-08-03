@@ -1,0 +1,12 @@
+import com.example.ui.screens.VoiceSettingsScreen
+
+                        KnowledgeCenterScreen(
+                            viewModel = voiceViewModel,
+                            onBack = { currentScreen = "home" }
+                        )
+                    } else if (currentScreen == "settings") {
+                        VoiceSettingsScreen(
+                            viewModel = voiceViewModel,
+                            onBack = { currentScreen = "home" }
+                        )
+                    }

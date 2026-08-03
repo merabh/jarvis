@@ -1,0 +1,30 @@
+=========================================
+JARVIS AI ASSISTANT - BUILD & RELEASE GUIDE
+=========================================
+
+1. EXPORTING THE PROJECT:
+   - In the Google AI Studio environment, locate the File Explorer.
+   - You can export the entire workspace as a ZIP archive if you wish to build it locally on your computer.
+
+2. OPENING IN ANDROID STUDIO:
+   - Extract the ZIP file.
+   - Open Android Studio.
+   - Select "Open" and navigate to the extracted folder.
+   - Wait for Gradle Sync to complete.
+
+3. BUILDING THE APK:
+   - In Android Studio, go to the top menu bar.
+   - Click: Build > Build Bundle(s) / APK(s) > Build APK(s).
+   - Alternatively, open the Terminal within Android Studio and run: `./gradlew assembleRelease`
+   - The generated APK will be located in: `app/build/outputs/apk/release/` or `app/build/outputs/apk/debug/`.
+
+4. INSTALLING ON DEVICE:
+   - Transfer the `.apk` file to your Android device (via USB, email, or cloud storage).
+   - Tap the APK file to install.
+   - You may need to grant permission to "Install unknown apps" from your file manager or browser.
+
+5. POST-INSTALL SETUP (CRITICAL):
+   - Launch Jarvis AI Assistant.
+   - Follow the 7-step onboarding flow.
+   - Battery Optimization: Ensure you disable battery optimization for Jarvis when prompted, or it will be killed in the background.
+   - Accessibility: If you want UI Automation features, enable Jarvis in `Settings > Accessibility`.

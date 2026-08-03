@@ -1,0 +1,21 @@
+1. Proactive Architecture:
+We will create a `ProactiveAssistantManager` that monitors device state (like battery via BroadcastReceiver) and time (via Coroutine Tickers). It will generate `SmartSuggestion` objects. We will also create a `SmartReminderManager` to handle user-created and AI-generated reminders.
+
+2. Decision Making Flow:
+Before Jarvis interrupts the user, the `ProactiveAssistantManager` checks if the suggestion was already made recently (debouncing). For complex decisions, it can query the `AIRepository` in the background to ask if an interruption is warranted. Simple triggers (like <15% battery) will immediately queue a suggestion.
+
+3. Memory Integration:
+We will query the `MemoryRepository` to understand user habits (e.g., if a memory says "User studies at 8 PM"). The proactive engine will scan these memories periodically to formulate suggestions like "Should I activate Study Mode?".
+
+4. Privacy Approach:
+- Proactive mode can be toggled via Settings.
+- Jarvis will only suggest actions; it will not execute them without explicit voice or touch confirmation.
+- Location-based reminders will be stubbed or require explicit location permissions, which we will handle safely.
+
+5. Files to Create/Modify:
+- `ProactiveAssistantManager.kt` (New): Handles battery and time monitoring.
+- `SmartReminderManager.kt` (New): Handles scheduling and storing reminders.
+- `InsightsScreen.kt` (New): UI for suggestions and active reminders.
+- `HomeScreen.kt` (Modify): Add navigation to Insights.
+- `VoiceViewModel.kt` (Modify): Integrate proactive manager and handle speaking suggestions.
+- `RoutineRepository.kt` (Modify): Expose routines for proactive matching.

@@ -1,0 +1,7 @@
+        // Start proactive checker
+        viewModelScope.launch {
+            while(true) {
+                proactiveAssistantManager.checkTimeBasedSuggestions()
+                delay(60 * 1000) // check every minute
+            }
+        }

@@ -1,0 +1,23 @@
+1. Notification Architecture:
+We will create a `JarvisNotificationListenerService` that extends Android's `NotificationListenerService`. This service will intercept incoming notifications, extract relevant text, and store them in a temporary `NotificationRepository`. The AI Brain will access this repository to summarize or answer questions about recent notifications.
+
+2. Android Limitations:
+- Notification reading requires the user to manually grant "Device & app notifications" access in the Android Settings. We cannot bypass this.
+- Sending messages directly (like WhatsApp or SMS) invisibly in the background is restricted by Android for security. We will draft the message and use an Intent to open the respective app (or SMS app) with the pre-filled text, allowing the user to confirm before sending.
+
+3. Privacy Approach:
+- Notifications are only stored temporarily in memory (RAM) and are not saved permanently to the database, ensuring sensitive messages aren't logged forever.
+- The assistant will only read notifications if the user has explicitly granted the permission.
+- Message sending always requires user confirmation via the messaging app UI.
+
+4. Files to Create/Modify:
+- `JarvisNotificationListenerService.kt` (New): Intercepts notifications.
+- `NotificationRepository.kt` (New): Temporarily stores notifications.
+- `CommunicationManager.kt` (Modify): Add SMS drafting functionality.
+- `AIRepository.kt` (Modify): Update AI instructions to understand notifications and trigger SMS drafting.
+- `VoiceViewModel.kt` (Modify): Inject notifications into AI context and handle new actions.
+- `HomeScreen.kt` (Modify): Add UI button to grant Notification Access.
+- `AndroidManifest.xml` (Modify): Register the listener service.
+
+5. AI Processing Flow:
+When the user asks "What are my notifications?", the `VoiceViewModel` reads the recent notifications from `NotificationRepository` and passes them to the Gemini AI as context. The AI reads this context and generates a natural, conversational summary, deciding if any notifications are important (e.g., messages) or spam.

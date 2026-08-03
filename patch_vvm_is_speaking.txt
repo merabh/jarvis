@@ -1,0 +1,10 @@
+                    } else if (_status.value == JarvisStatus.SPEAKING) {
+                        if (_continuousConversationEnabled.value) {
+                            startListening()
+                        } else if (_wakeWordEnabled.value) {
+                            _status.value = JarvisStatus.WAITING_FOR_WAKE_WORD
+                            voiceManager.startWakeWord()
+                        } else {
+                            _status.value = JarvisStatus.IDLE
+                        }
+                    }

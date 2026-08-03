@@ -1,0 +1,6 @@
+    private val _continuousConversationEnabled = MutableStateFlow(true)
+    val continuousConversationEnabled: StateFlow<Boolean> = _continuousConversationEnabled.asStateFlow()
+
+    fun toggleContinuousConversation() {
+        _continuousConversationEnabled.value = !_continuousConversationEnabled.value
+    }

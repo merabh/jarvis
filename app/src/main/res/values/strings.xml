@@ -1,0 +1,4 @@
+<resources>
+    <string name="accessibility_service_description">Jarvis Accessibility Service to click items on screen on command</string>
+    <string name="app_name">Jarvis</string>
+</resources>

@@ -1,0 +1,27 @@
+1. Automation Architecture:
+We will create a `RoutineManager` interacting with a Room database to handle custom and default routines. The Gemini AI prompt will be upgraded to output an `actionList` (an array of actions) instead of a single action. This allows Jarvis to execute multiple actions (like setting volume, opening an app, and turning on DND) from a single voice command.
+
+2. Database Design:
+We will add a `RoutineEntity` to the existing Room database. It will store:
+- `id` (Auto-generated primary key)
+- `routineName` (e.g., "Study Mode")
+- `triggerPhrase` (e.g., "study mode on")
+- `actions` (JSON string representing a list of actions and parameters)
+- `enabled` (Boolean)
+
+3. Multi-action Execution Flow:
+- User speaks a command.
+- AI recognizes it as a routine or a complex command and responds with a JSON containing `actionList`.
+- `VoiceViewModel` iterates over `actionList` and executes each action sequentially using the respective managers (`AppManager`, `DeviceControlManager`, etc.).
+
+4. Security Approach:
+- Destructive or sensitive actions will require a conversational confirmation.
+- Modifying system settings like DND or brightness might require additional Android permissions, which the app will prompt the user to enable (e.g., Notification Policy Access for DND).
+
+5. Files to Create/Modify:
+- `RoutineEntity.kt`, `RoutineDao.kt`, `RoutineManager.kt`: Database and management logic.
+- `MemoryDatabase.kt`: Update to include `RoutineEntity`.
+- `DeviceControlManager.kt`: Add DND, alarm, and brightness mock/intent controls.
+- `AIRepository.kt`: Update prompt to return `actionList`.
+- `VoiceViewModel.kt`: Update to handle a list of actions sequentially.
+- `HomeScreen.kt`: Add a "Routines" UI panel to manage automations.

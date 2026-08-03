@@ -1,0 +1,22 @@
+1. Security Architecture:
+We are introducing a `SecurityManager` that acts as an execution gatekeeper. Before any action from the AI is executed, it passes through the SecurityManager to evaluate its risk and determine if it violates privacy rules or requires user confirmation.
+
+2. Risk Classification System:
+Actions are categorized into `LOW`, `MEDIUM`, and `HIGH` risk. 
+- LOW (e.g., OPEN_APP, TOGGLE_FLASHLIGHT): Execute immediately.
+- MEDIUM (e.g., CALL, SEND_SMS): May require confirmation based on Private Mode settings.
+- HIGH (e.g., sensitive memory access, destructive actions): Always requires explicit voice confirmation.
+
+3. Confirmation Flow:
+If an action requires confirmation, `SecurityManager` halts execution and queues a "Pending Action". Jarvis will prompt the user (e.g., "Are you sure you want to send this message?"). The next user voice input is intercepted to resolve this pending action (Yes/No) rather than processing it as a new query.
+
+4. Voice Authentication Approach:
+We will introduce a structural toggle for Voice Identity Verification. While full biometric voice prints require complex native DSP libraries, we will lay the architectural foundation: a settings toggle that, when enabled, simulates a strict verification mode where high-risk actions demand the recognized wake word voice profile.
+
+5. Files to Create/Modify:
+- `SecurityManager.kt`: The core gatekeeper for risk evaluation and confirmation state.
+- `SecurityLogEntity.kt`, `SecurityLogDao.kt`: Audit log database schema.
+- `MemoryDatabase.kt`: Update to include the new Audit Log table.
+- `VoiceViewModel.kt`: Integrate SecurityManager and intercept user queries if an action is pending confirmation.
+- `SecuritySettingsScreen.kt`: A new UI dashboard for permissions, Private Mode, and audit logs.
+- `MainActivity.kt` & `HomeScreen.kt`: Navigation updates.

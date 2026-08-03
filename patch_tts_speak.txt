@@ -1,0 +1,15 @@
+    fun speak(text: String) {
+        if (isInitialized) {
+            Log.d("TTSManager", "speak: AI response generated -> $text")
+            
+            // Add natural pauses by replacing some punctuation with slight SSML delays or simply ensuring 
+            // the text is well-spaced. Android's TTS engine handles basic punctuation fairly well.
+            // But we can clean up any weird artifacts.
+            val cleanText = text.replace("*", "").replace("~", "")
+            
+            val utteranceId = hashCode().toString()
+            tts?.speak(cleanText, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+        } else {
+            Log.e("TTSManager", "speak: TTS is not initialized yet!")
+        }
+    }

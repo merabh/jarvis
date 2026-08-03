@@ -1,0 +1,19 @@
+            var knowledgeContext = ""
+            // Keyword check to trigger RAG search
+            if (query.lowercase().contains("document") || 
+                query.lowercase().contains("notes") || 
+                query.lowercase().contains("pdf") || 
+                query.lowercase().contains("search") || 
+                query.lowercase().contains("file")) {
+                
+                val chunks = knowledgeRepository.searchKnowledge(query)
+                if (chunks.isNotEmpty()) {
+                    knowledgeContext = chunks.joinToString("\n---\n") { 
+                        "Source: ${it.fileName}\nContent: ${it.contentChunk}"
+                    }
+                }
+            }
+
+            val memoryContext = memoryRepository.getMemoryContextString()
+            val notificationContext = NotificationRepository.getNotificationsContextString()
+            val aiResponse = aiRepository.generateResponse(query, _messages.value, memoryContext, notificationContext, knowledgeContext, imageBase64)

@@ -1,0 +1,17 @@
+                    if (currentScreen == "home") {
+                        HomeScreen(
+                            viewModel = voiceViewModel,
+                            onNavigateToInsights = { currentScreen = "insights" },
+                            onNavigateToKnowledge = { currentScreen = "knowledge" }
+                        )
+                    } else if (currentScreen == "insights") {
+                        InsightsScreen(
+                            viewModel = voiceViewModel,
+                            onBack = { currentScreen = "home" }
+                        )
+                    } else if (currentScreen == "knowledge") {
+                        KnowledgeCenterScreen(
+                            viewModel = voiceViewModel,
+                            onBack = { currentScreen = "home" }
+                        )
+                    }

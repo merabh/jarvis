@@ -1,0 +1,4 @@
+    fun executeTextCommand(text: String) {
+        addMessage(text, true)
+        processUserQuery(text)
+    }

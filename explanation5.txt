@@ -1,0 +1,23 @@
+1. RAG Architecture:
+Retrieval-Augmented Generation (RAG) bridges Jarvis's general knowledge with your personal documents. When a user asks a question, Jarvis first retrieves relevant text chunks from the local database (Retrieval), prepends them to the Gemini prompt (Augmentation), and Gemini generates the final answer (Generation).
+
+2. Document Processing Flow:
+The user selects a file (e.g., TXT) via the Android Storage Access Framework. The `KnowledgeManager` reads the file, extracts the text, splits it into smaller, manageable chunks (e.g., paragraphs or fixed character lengths), and stores them in the local database. 
+
+3. Database Design:
+We will add a `KnowledgeEntity` to the existing Room database. It will contain: `id`, `fileName`, `contentChunk` (the actual text), `category`, `sourcePath`, and `createdAt`. We will use basic SQL keyword search (LIKE queries) to find relevant chunks quickly without needing heavy on-device vector embedding models.
+
+4. Gemini Integration:
+The `VoiceViewModel` will intercept queries related to documents (e.g., "search my notes", "in my document"). It will query the `KnowledgeRepository` for relevant chunks, format them as a `knowledgeContext` string, and pass them to the `AIRepository`. Gemini's system prompt will be updated to use this context to answer the user's question.
+
+5. Privacy Strategy:
+All documents are processed and chunked locally on the device. Only the relevant text chunks retrieved during a specific query are sent to the Gemini API as context. Users can view and delete their imported knowledge at any time via the Knowledge Center UI.
+
+6. Files to Create/Modify:
+- `KnowledgeEntity.kt`, `KnowledgeDao.kt`, `KnowledgeRepository.kt`: Database layer for RAG.
+- `MemoryDatabase.kt`: Update to include `KnowledgeEntity`.
+- `KnowledgeManager.kt`: Handles file parsing and chunking.
+- `KnowledgeCenterScreen.kt`: UI to manage documents.
+- `MainActivity.kt`: Add navigation to Knowledge Center.
+- `VoiceViewModel.kt`: Integrate knowledge retrieval before calling Gemini.
+- `AIRepository.kt`: Update system prompt to accept knowledge context.

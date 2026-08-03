@@ -1,0 +1,20 @@
+1. Screen Vision Architecture:
+We will implement a `ScreenCaptureManager` using the Android `MediaProjection` API. It requires the user to grant screen recording permission. Once granted, an `ImageReader` will extract the current frame as a `Bitmap`. 
+
+2. Android Limitations:
+- MediaProjection requires explicit user consent via a system dialog.
+- For Android 14+, it requires a Foreground Service with the `mediaProjection` type.
+- Accessibility Service cannot click on elements based purely on image coordinates easily; it requires matching text or content descriptions from the Accessibility Node tree.
+
+3. Gemini Vision Flow:
+When the user asks about the screen, we will capture a screenshot (Bitmap), compress it, and send it to the Gemini API as a Base64-encoded image along with the text prompt. Gemini's multimodal capabilities will analyze the visual layout, text, and elements.
+
+4. Accessibility Integration:
+We will upgrade `JarvisAccessibilityService` to not only allow clicking/scrolling based on text but also to optionally dump the view hierarchy. If Gemini wants to click a button, it will respond with an action like `CLICK_TEXT` and the text of the button.
+
+5. Files to Create/Modify:
+- `ScreenCaptureManager.kt` (New): Handles MediaProjection and ImageReader.
+- `JarvisAccessibilityService.kt` (Modify): Add click and scroll actions.
+- `AIRepository.kt` (Modify): Update to support multimodal image inputs.
+- `MainActivity.kt` & `VoiceViewModel.kt` (Modify): Handle the MediaProjection intent and result.
+- `AndroidManifest.xml`: Add `mediaProjection` foreground service type.

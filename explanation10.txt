@@ -1,0 +1,21 @@
+1. New UI Architecture & Design System:
+We are transitioning Jarvis to a premium, futuristic dark theme. The design system will feature a custom `JarvisOrb` component—a glowing, pulsating center-piece that reacts to the AI's current state (IDLE, THINKING, SPEAKING, LISTENING). We will use deep blacks and surface greys with neon cyan/blue accents to simulate a glassmorphic, high-tech interface.
+
+2. Navigation Structure:
+- `OnboardingScreen`: A step-by-step setup for first-time users (Permissions, Voice, Memory).
+- `HomeScreen`: The main dashboard featuring the Animated Orb, current state, quick toggles, and smart widgets (Battery, Memory status).
+- `ActivityScreen`: A timeline view of recent interactions, commands, and automations.
+- `SettingsDashboardScreen`: A centralized hub organizing all deep settings (Voice, AI, Automation, Security, Diagnostics) into logical categories.
+
+3. Performance Considerations:
+The `JarvisOrb` animations use Jetpack Compose's `rememberInfiniteTransition`, but we will optimize it by reducing animation complexity when the AI is IDLE, conserving battery. `LazyColumn` will be used for all lists to maintain smooth 60fps scrolling.
+
+4. Files to Modify/Create:
+- `Theme.kt` & `Color.kt`: Update to a futuristic dark palette.
+- `JarvisOrb.kt`: The animated central UI component.
+- `HomeScreen.kt`: Complete redesign of the main dashboard.
+- `ActivityScreen.kt`: New timeline screen.
+- `SettingsDashboardScreen.kt`: Centralized settings menu.
+- `OnboardingScreen.kt`: First launch experience.
+- `MainActivity.kt`: Update navigation graph to include Onboarding and new screens.
+- `VoiceViewModel.kt`: Expose onboarding state.

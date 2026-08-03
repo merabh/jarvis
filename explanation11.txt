@@ -1,0 +1,27 @@
+1. Release Architecture:
+The application is structured using Jetpack Compose, Kotlin Coroutines, and Room Database. For release, we ensure ProGuard/R8 rules can be applied (though not strictly necessary for this debug phase). The global error handler captures uncaught exceptions to prevent silent crashes and provide graceful recovery.
+
+2. APK Build Process:
+To build the APK:
+- Export the project as a ZIP from the AI Studio editor.
+- Open the project in Android Studio.
+- From the menu, select Build > Build Bundle(s) / APK(s) > Build APK(s).
+- Alternatively, run `./gradlew assembleDebug` or `./gradlew assembleRelease` in the terminal.
+
+3. Installation Process:
+- Transfer the generated APK (`app/build/outputs/apk/debug/app-debug.apk`) to your Android device.
+- Open the file and allow installation from unknown sources.
+- Launch the app and proceed through the comprehensive onboarding flow.
+
+4. First Setup Experience:
+The Onboarding flow is expanded into a comprehensive 7-step checklist. It guides the user through granting critical permissions: Microphone, Battery Optimization (Background), Notification Access, and Accessibility. This guarantees Jarvis has the required system-level hooks before starting.
+
+5. Final Testing Checklist:
+The Diagnostics Panel has been upgraded. It now features an interactive testing suite that verifies the core components: Microphone/Speech Recognition, Text-to-Speech engine, Gemini API connection, and Memory Database read/write access.
+
+6. Files to Modify:
+- `strings.xml`, `settings.gradle.kts`, `metadata.json`: Update app name to "Jarvis AI Assistant".
+- `OnboardingScreen.kt`: Expand to 7 steps with precise permission intents.
+- `DiagnosticsScreen.kt`: Add system tests.
+- `GlobalErrorHandler.kt`: Implement a global uncaught exception handler.
+- `MainActivity.kt`: Register error handler.

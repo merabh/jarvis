@@ -1,0 +1,22 @@
+    private val knowledgeDao = memoryDatabase.knowledgeDao()
+    private val knowledgeRepository = com.example.db.KnowledgeRepository(knowledgeDao)
+    val knowledgeManager = com.example.modules.KnowledgeManager(application, knowledgeRepository)
+    
+    val knowledgeDocumentNames: StateFlow<List<String>> = 
+        knowledgeRepository.allDocumentNames.stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Lazily, emptyList())
+
+    suspend fun importDocument(uri: android.net.Uri): Boolean {
+        return knowledgeManager.importDocument(uri)
+    }
+    
+    fun deleteDocument(fileName: String) {
+        viewModelScope.launch {
+            knowledgeRepository.deleteDocument(fileName)
+        }
+    }
+    
+    fun clearAllKnowledge() {
+        viewModelScope.launch {
+            knowledgeRepository.clearAll()
+        }
+    }

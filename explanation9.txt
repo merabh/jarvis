@@ -1,0 +1,19 @@
+1. Optimization Strategy & Smart Resource Management:
+We introduce a `ResourceManager` that monitors the device's battery level and RAM capacity. It introduces a `PerformanceMode` (Battery Saver, Balanced, Maximum). The system dynamically adjusts behavior; for example, if the battery is low in Balanced mode, or if Battery Saver is active, it will pause the Wake Word engine to save power.
+
+2. Background Service Improvements & Device Boot Recovery:
+We are implementing a `BootReceiver` that listens for the `ACTION_BOOT_COMPLETED` broadcast. If the user had Wake Word enabled, it will automatically restart the `JarvisForegroundService` after a reboot, ensuring Jarvis remains available.
+
+3. Battery & Memory Management:
+The `ResourceManager` handles battery polling. For memory, we ensure low RAM devices are identified so we can disable heavy animations or large caching in the future. We also ensure that our AI request payload processing drops heavy image processing if not strictly needed.
+
+4. Performance Monitoring:
+We will build a `DiagnosticsScreen` (Jarvis Diagnostics) that gives a real-time overview of System Health: Service Status, Battery Usage/Status, RAM profile, and active modules. It also provides toggles for the Performance Modes.
+
+5. Files to Create/Modify:
+- `ResourceManager.kt`: Core engine for performance scaling.
+- `BootReceiver.kt`: Restarts Jarvis after device reboot.
+- `AndroidManifest.xml`: Add Boot Receiver and permissions.
+- `VoiceViewModel.kt`: Integrate `ResourceManager` to pause Wake Word when battery is critical.
+- `DiagnosticsScreen.kt`: New UI for performance monitoring and settings.
+- `MainActivity.kt` & `HomeScreen.kt`: Navigation logic for the new screen.
